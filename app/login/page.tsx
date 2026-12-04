@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { AiOutlineEye, AiOutlineEyeInvisible, AiOutlineMail, AiOutlineLock } from "react-icons/ai";
 import { FaArrowRight } from "react-icons/fa";
+import { useRouter } from "next/navigation";
 
 const LoginPage = () => {
     const [email, setEmail] = useState<string>("");
@@ -12,6 +13,7 @@ const LoginPage = () => {
     const [errorMessage, setErrorMessage] = useState<string>("");
     const [showPassword, setShowPassword] = useState<boolean>(false);
     const [isLoading, setIsLoading] = useState<boolean>(false);
+    const router = useRouter();
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -41,7 +43,7 @@ const LoginPage = () => {
             }));
             localStorage.setItem("user_id", data.user.id);
 
-            window.location.href = "/dashboard/profile";
+            router.push("/dashboard/profile");
         } catch {
             setErrorMessage("Erreur de connexion au serveur.");
             setIsLoading(false);

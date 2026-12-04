@@ -2,18 +2,7 @@
 
 import { FaTicketAlt } from "react-icons/fa";
 import { useState } from "react";
-
-interface Ticket {
-    id: string;
-    type: string;
-    price: number;
-    status: string;
-}
-
-interface TicketTableProps {
-    tickets: Ticket[];
-    itemsPerPage?: number;
-}
+import { TicketTableProps } from "@/types/ticket-ypes";
 
 export default function TicketTable({ tickets, itemsPerPage = 5 }: TicketTableProps) {
     const [currentPage, setCurrentPage] = useState(1);

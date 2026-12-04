@@ -4,17 +4,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { useState } from "react";
 import { FaCalendarAlt, FaMapMarkerAlt } from "react-icons/fa";
-
-interface EventCardProps {
-    id: string;
-    name: string;
-    date: string;
-    location: string;
-    description: string;
-    imageUrl: string;
-}
-
-const FALLBACK_IMAGE = '/img/404NotFound.jpg';
+import { EventCardProps } from "@/types/event-types";
+import { FALLBACK_IMAGE } from "@/constants/not-found";
 
 export default function EventCard({
     id,

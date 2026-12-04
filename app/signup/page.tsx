@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { AiOutlineEye, AiOutlineEyeInvisible, AiOutlineMail, AiOutlineLock, AiOutlineUser } from "react-icons/ai";
 import { FaArrowRight } from "react-icons/fa";
+import { useRouter } from "next/navigation";
 
 function SignupPage() {
     const [name, setName] = useState("");
@@ -13,6 +14,7 @@ function SignupPage() {
     const [errorMessage, setErrorMessage] = useState("");
     const [showPassword, setShowPassword] = useState<boolean>(false);
     const [isLoading, setIsLoading] = useState<boolean>(false);
+    const router = useRouter();
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -63,9 +65,8 @@ function SignupPage() {
                 email: loginData.user.email
             }));
             localStorage.setItem("user_id", loginData.user.id);
-
-            window.location.href = "/dashboard/profile";
-
+            
+            router.push("/dashboard/profile");
         } catch {
             setErrorMessage("Erreur lors de l'inscription. Veuillez réessayer.");
             setIsLoading(false);
@@ -175,7 +176,6 @@ function SignupPage() {
                         </div>
                     </div>
 
-                    {/* CORRECTION : Ajout de type="submit" */}
                     <button
                         type="submit"
                         disabled={isLoading}

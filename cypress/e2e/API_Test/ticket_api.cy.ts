@@ -15,7 +15,7 @@ it("Devrait récupérer tous les tickets vendus", () => {
     }).then((response) => {
       expect(response.status).to.eq(200);
       expect(response.body.tickets).to.be.an("array");
-      response.body.tickets.forEach((ticket: any) => {
+      response.body.tickets.forEach((ticket: { event_id: string }) => {
         expect(ticket).to.have.property("event_id", "E001");
       });
     });
@@ -28,7 +28,7 @@ it("Devrait récupérer tous les tickets vendus", () => {
     }).then((response) => {
       expect(response.status).to.eq(200);
       expect(response.body.tickets).to.be.an("array");
-      response.body.tickets.forEach((ticket: any) => {
+      response.body.tickets.forEach((ticket: { ticket_type: string; ticket_status: string }) => {
         expect(ticket).to.have.property("ticket_type", "VIP");
         expect(ticket).to.have.property("ticket_status", "AVAILABLE");
       });

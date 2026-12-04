@@ -1,9 +1,5 @@
+import { EventState } from '@/types/stores/event-stores';
 import { create } from 'zustand';
-
-interface EventState {
-    events: any[];
-    setEvents: (events: any[]) => void;
-}
 
 export const useEventStore = create<EventState>((set) => ({
     events: [],

@@ -3,53 +3,54 @@
 import { useParams, useRouter } from "next/navigation";
 import Image from "next/image";
 import { toast } from "react-hot-toast";
-import { useEffect, useState } from "react";
-import { FaArrowLeft, FaTicketAlt, FaCalendarAlt, FaMapMarkerAlt } from "react-icons/fa";
+import {
+    useEffect,
+    useState,
+    useSyncExternalStore,
+} from "react";
+
+import {
+    FaArrowLeft,
+    FaTicketAlt,
+    FaCalendarAlt,
+    FaMapMarkerAlt,
+} from "react-icons/fa";
+
 import TicketTable from "@/components/TicketTable";
 import { useEventDetailStore } from "@/stores/eventDetailStore";
 import useSWR from "swr";
 import Spinner from "@/components/Spinner";
-
-interface Event {
-    event_id: string;
-    event_name: string;
-    event_description: string;
-    event_date: string;
-    event_place: string;
-    event_image: string;
-    event_category?: string;
-    tickets: {
-        ticket_id: string;
-        ticket_type: string;
-        ticket_price: number;
-        ticket_status: string;
-    }[];
-}
-
-const fetcher = async (url: string) => {
-    const response = await fetch(url);
-    if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.error || "Événement non trouvé");
-    }
-    return response.json();
-};
-
-const FALLBACK_IMAGE = '/img/404NotFound.jpg';
+import { FALLBACK_IMAGE } from "@/constants/not-found";
+import { fetcher, getServerUserSnapshot, getUserSnapshot, subscribeToUser } from "@/utils/eventPage";
+import { EventApiResponse } from "@/types/event-api-types";
 
 export default function EventPage() {
-    const [isLoggedIn, setIsLoggedIn] = useState(false);
+    const isLoggedIn = useSyncExternalStore(
+        subscribeToUser,
+        getUserSnapshot,
+        getServerUserSnapshot
+    );
     const [imgSrc, setImgSrc] = useState(FALLBACK_IMAGE);
     const { eventId } = useParams() as { eventId: string };
     const router = useRouter();
-    const { event, setEvent, setLoading, setError, clearEvent } = useEventDetailStore();
+    const {
+        event,
+        setEvent,
+        setLoading,
+        setError,
+        clearEvent,
+    } = useEventDetailStore();
 
-    const { error, isLoading } = useSWR<Event>(
+    const {
+        error,
+        isLoading,
+    } = useSWR<EventApiResponse, Error>(
         eventId ? `/api/events/${eventId}` : null,
         fetcher,
         {
             revalidateOnFocus: false,
-            onSuccess: (data: Event) => {
+
+            onSuccess: (data) => {
                 setEvent({
                     id: data.event_id,
                     name: data.event_name,
@@ -58,34 +59,34 @@ export default function EventPage() {
                     location: data.event_place,
                     imageUrl: data.event_image,
                     category: data.event_category || "Autres",
-                    // Mapping effectué UNE SEULE FOIS ici
-                    tickets: data.tickets.map(ticket => ({
+
+                    tickets: data.tickets.map((ticket) => ({
                         id: ticket.ticket_id,
                         type: ticket.ticket_type,
                         price: ticket.ticket_price,
-                        status: ticket.ticket_status
-                    }))
+                        status: ticket.ticket_status,
+                    })),
                 });
+
                 try {
                     new URL(data.event_image);
                     setImgSrc(data.event_image);
                 } catch {
                     setImgSrc(FALLBACK_IMAGE);
                 }
+
                 setLoading(false);
                 setError(null);
             },
+
             onError: (err) => {
                 setError(err.message);
                 setLoading(false);
-            }
+            },
         }
     );
 
     useEffect(() => {
-        const user = localStorage.getItem("user");
-        setIsLoggedIn(!!user);
-
         return () => {
             clearEvent();
         };
@@ -93,23 +94,43 @@ export default function EventPage() {
 
     const handleReservationClick = () => {
         if (!isLoggedIn) {
-            toast.error("Veuillez vous connecter pour effectuer une réservation", {
-                duration: 4000,
-                position: "top-center",
-            });
+            toast.error(
+                "Veuillez vous connecter pour effectuer une réservation",
+                {
+                    duration: 4000,
+                    position: "top-center",
+                }
+            );
+
             router.push("/login");
             return;
         }
-        router.push(`/dashboard/reservations?eventId=${eventId}`);
+
+        router.push(
+            `/dashboard/reservations?eventId=${eventId}`
+        );
     };
 
     if (isLoading) {
         return (
             <div className="min-h-screen flex flex-col items-center justify-center relative bg-bleuNuit">
-                <Image src="/img/bgEventId.jpg" alt="Background" fill className="object-cover opacity-40" priority />
+                <Image
+                    src="/img/bgEventId.jpg"
+                    alt="Background"
+                    fill
+                    className="object-cover opacity-40"
+                    priority
+                />
+
                 <div className="relative z-10 flex flex-col items-center">
-                    <Spinner size="lg" color="text-bleuElec" />
-                    <p className="mt-6 text-white font-medium animate-pulse">Chargement de l'événement...</p>
+                    <Spinner
+                        size="lg"
+                        color="text-bleuElec"
+                    />
+
+                    <p className="mt-6 text-white font-medium animate-pulse">
+                        Chargement de l&apos;événement...
+                    </p>
                 </div>
             </div>
         );
@@ -118,14 +139,33 @@ export default function EventPage() {
     if (error || !event) {
         return (
             <div className="min-h-screen flex flex-col items-center justify-center relative bg-bleuNuit px-4">
-                <Image src="/img/bgEventId.jpg" alt="Background" fill className="object-cover opacity-40" priority />
+                <Image
+                    src="/img/bgEventId.jpg"
+                    alt="Background"
+                    fill
+                    className="object-cover opacity-40"
+                    priority
+                />
+
                 <div className="relative z-10 bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-10 text-center max-w-md w-full shadow-2xl">
                     <div className="w-16 h-16 bg-red-500/20 text-red-400 rounded-full flex items-center justify-center mx-auto mb-6">
-                        <span className="text-2xl font-bold">!</span>
+                        <span className="text-2xl font-bold">
+                            !
+                        </span>
                     </div>
-                    <h2 className="text-2xl font-bold text-white mb-4">Erreur</h2>
-                    <p className="text-gray-300 mb-8">{error?.message || "Événement non trouvé"}</p>
-                    <button onClick={() => router.back()} className="w-full bg-bleuElec hover:bg-orMetallique hover:text-bleuNuit text-white font-bold py-3 rounded-xl transition-all duration-300">
+
+                    <h2 className="text-2xl font-bold text-white mb-4">
+                        Erreur
+                    </h2>
+
+                    <p className="text-gray-300 mb-8">
+                        {error?.message || "Événement non trouvé"}
+                    </p>
+
+                    <button
+                        onClick={() => router.back()}
+                        className="w-full bg-bleuElec hover:bg-orMetallique hover:text-bleuNuit text-white font-bold py-3 rounded-xl transition-all duration-300"
+                    >
                         Retour
                     </button>
                 </div>
@@ -135,12 +175,18 @@ export default function EventPage() {
 
     return (
         <div className="min-h-screen py-32 px-4 sm:px-6 lg:px-8 relative">
-            {/* Background */}
-            <Image src="/img/bgEventId.jpg" alt="Background" fill className="object-cover" priority />
+            <Image
+                src="/img/bgEventId.jpg"
+                alt="Background"
+                fill
+                className="object-cover"
+                priority
+            />
+
             <div className="absolute inset-0 bg-bleuNuit/90 backdrop-blur-sm pointer-events-none" />
 
             <div className="relative z-10 max-w-5xl mx-auto">
-                {/* Bouton Retour */}
+
                 <button
                     onClick={() => router.back()}
                     className="mb-8 inline-flex items-center gap-2 text-gray-300 hover:text-orMetallique transition-colors bg-white/5 px-4 py-2 rounded-full backdrop-blur-md border border-white/10"
@@ -149,10 +195,8 @@ export default function EventPage() {
                     Retour aux événements
                 </button>
 
-                {/* Carte Principale */}
                 <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl overflow-hidden shadow-2xl">
 
-                    {/* Image de couverture - Hauteur corrigée */}
                     <div className="relative w-full h-75 sm:h-112.5">
                         <Image
                             src={imgSrc}
@@ -162,26 +206,30 @@ export default function EventPage() {
                             priority
                             onError={() => setImgSrc(FALLBACK_IMAGE)}
                         />
-                        <div className="absolute inset-0 bg-linear-to-t from-bleuNuit via-bleuNuit/60 to-transparent"></div>
+
+                        <div className="absolute inset-0 bg-linear-to-t from-bleuNuit via-bleuNuit/60 to-transparent" />
 
                         <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-10">
                             <span className="inline-block bg-orMetallique text-bleuNuit text-sm font-bold px-4 py-1.5 rounded-full mb-4 shadow-lg">
                                 {event.category}
                             </span>
+
                             <h1 className="text-3xl sm:text-5xl font-extrabold text-white leading-tight drop-shadow-lg">
                                 {event.name}
                             </h1>
                         </div>
                     </div>
 
-                    {/* Contenu */}
                     <div className="p-6 sm:p-10">
                         <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
 
-                            {/* Colonne Infos */}
                             <div className="lg:col-span-2 space-y-8">
+
                                 <div>
-                                    <h2 className="text-xl font-bold text-orMetallique mb-3">À propos de l'événement</h2>
+                                    <h2 className="text-xl font-bold text-orMetallique mb-3">
+                                        À propos de l&apos;événement
+                                    </h2>
+
                                     <p className="text-gray-300 leading-relaxed text-base sm:text-lg">
                                         {event.description}
                                     </p>
@@ -192,51 +240,86 @@ export default function EventPage() {
                                         <div className="w-12 h-12 bg-bleuElec/20 rounded-full flex items-center justify-center shrink-0">
                                             <FaCalendarAlt className="text-bleuElec text-xl" />
                                         </div>
+
                                         <div>
-                                            <h3 className="text-white font-semibold mb-1">Date et Heure</h3>
+                                            <h3 className="text-white font-semibold mb-1">
+                                                Date et Heure
+                                            </h3>
+
                                             <p className="text-gray-400 text-sm">
-                                                {new Date(event.date).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
+                                                {new Date(event.date).toLocaleDateString(
+                                                    "fr-FR",
+                                                    {
+                                                        weekday: "long",
+                                                        day: "numeric",
+                                                        month: "long",
+                                                        year: "numeric",
+                                                    }
+                                                )}
+
                                                 <br />
-                                                à {new Date(event.date).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}
+
+                                                à{" "}
+                                                {new Date(event.date).toLocaleTimeString(
+                                                    "fr-FR",
+                                                    {
+                                                        hour: "2-digit",
+                                                        minute: "2-digit",
+                                                    }
+                                                )}
                                             </p>
                                         </div>
                                     </div>
+
                                     <div className="flex items-start gap-4">
                                         <div className="w-12 h-12 bg-orMetallique/20 rounded-full flex items-center justify-center shrink-0">
                                             <FaMapMarkerAlt className="text-orMetallique text-xl" />
                                         </div>
+
                                         <div>
-                                            <h3 className="text-white font-semibold mb-1">Lieu</h3>
-                                            <p className="text-gray-400 text-sm">{event.location}</p>
+                                            <h3 className="text-white font-semibold mb-1">
+                                                Lieu
+                                            </h3>
+
+                                            <p className="text-gray-400 text-sm">
+                                                {event.location}
+                                            </p>
                                         </div>
                                     </div>
+
                                 </div>
                             </div>
 
-                            {/* Colonne Billets */}
                             <div className="lg:col-span-1">
                                 <div className="bg-black/30 rounded-2xl p-6 border border-white/10 shadow-xl lg:sticky lg:top-32 h-fit">
+
                                     <h2 className="text-xl font-bold text-white mb-6 flex items-center gap-2">
                                         <FaTicketAlt className="text-orMetallique" />
                                         Billets
                                     </h2>
 
-                                    {/* Correction : overflow-x-auto pour mobile et suppression du double map */}
                                     <div className="mb-6 overflow-x-auto">
-                                        <TicketTable tickets={event.tickets || []} />
+                                        <TicketTable
+                                            tickets={event.tickets || []}
+                                        />
                                     </div>
 
                                     <button
                                         onClick={handleReservationClick}
                                         className="w-full py-4 rounded-xl flex items-center justify-center font-bold text-lg bg-bleuElec text-white hover:bg-orMetallique hover:text-bleuNuit transition-all duration-300 shadow-[0_0_15px_rgba(0,119,255,0.4)] hover:shadow-[0_0_25px_rgba(255,186,8,0.6)] transform hover:-translate-y-1"
                                     >
-                                        {isLoggedIn ? "Réserver maintenant" : "Se connecter pour réserver"}
+                                        {isLoggedIn
+                                            ? "Réserver maintenant"
+                                            : "Se connecter pour réserver"}
                                     </button>
+
                                     <p className="text-center text-xs text-gray-400 mt-4">
                                         Paiement 100% sécurisé
                                     </p>
+
                                 </div>
                             </div>
+
                         </div>
                     </div>
                 </div>

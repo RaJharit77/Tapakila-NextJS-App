@@ -8,42 +8,7 @@ import { FaTicketAlt, FaSpinner, FaCheckCircle, FaTimesCircle } from "react-icon
 import { toast } from "react-hot-toast";
 import { useRouter, useSearchParams } from "next/navigation";
 import Image from "next/image";
-
-interface Ticket {
-    id: string;
-    type: string;
-    price: number;
-    status: string;
-    user_id?: string;
-    event_id?: string;
-    event_name?: string;
-    event_image?: string;
-    event_date?: string;
-    event_place?: string;
-}
-
-interface ReservationDetails {
-    type: string;
-    count: number;
-    price: number;
-    total: number;
-}
-
-interface EventDetails {
-    name: string;
-    image: string;
-    date: string;
-    place: string;
-}
-
-interface ApiTicket {
-    ticket_id: string;
-    ticket_type: string;
-    ticket_price: number;
-    ticket_status: string;
-    user_id?: string;
-    event_id?: string;
-}
+import { ApiTicket, EventDetails, ReservationDetails, Ticket } from "@/types/reservation-dashboard-types";
 
 function ReservationsContent() {
     const { data: session, status } = useSession();

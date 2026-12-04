@@ -17,7 +17,6 @@ export default function AboutPage() {
 
     return (
         <div className="relative min-h-screen py-32 px-4 sm:px-6 lg:px-8">
-            {/* Image de fond avec overlay sombre standardisé */}
             <Image
                 src="/img/bgAbout.jpg"
                 alt="À propos de Tapakila"
@@ -25,11 +24,10 @@ export default function AboutPage() {
                 className="object-cover"
                 priority
             />
+
             <div className="absolute inset-0 bg-bleuNuit/90 backdrop-blur-sm pointer-events-none" />
 
             <div className="relative z-10 max-w-6xl mx-auto">
-
-                {/* En-tête de page */}
                 <div className="text-center mb-20" data-aos="fade-down">
                     <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-white mb-6 tracking-tight">
                         À propos de <span className="text-transparent bg-clip-text bg-linear-to-r from-bleuElec to-orMetallique">Tapakila</span>
@@ -39,10 +37,8 @@ export default function AboutPage() {
                     </p>
                 </div>
 
-                {/* Grille de contenu */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
 
-                    {/* Carte Mission */}
                     <div
                         className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-8 hover:bg-white/10 transition-colors duration-300 shadow-xl group"
                         data-aos="fade-up"
@@ -60,7 +56,7 @@ export default function AboutPage() {
                         </p>
                     </div>
 
-                    {/* Carte Histoire */}
+
                     <div
                         className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-8 hover:bg-white/10 transition-colors duration-300 shadow-xl group"
                         data-aos="fade-up"
@@ -78,7 +74,7 @@ export default function AboutPage() {
                         </p>
                     </div>
 
-                    {/* Carte Valeurs */}
+
                     <div
                         className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-8 hover:bg-white/10 transition-colors duration-300 shadow-xl group"
                         data-aos="fade-up"

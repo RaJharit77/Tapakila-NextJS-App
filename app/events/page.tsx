@@ -91,7 +91,7 @@ function EventsContent() {
                         Tous les <span className="text-bleuElec">Événements</span>
                     </h1>
                     <p className="text-gray-300 max-w-2xl mx-auto">
-                        Trouvez l'événement qui vous correspond et réservez vos billets en un clic.
+                        Trouvez l&apos;événement qui vous correspond et réservez vos billets en un clic.
                     </p>
                 </div>
 

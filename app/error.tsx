@@ -17,9 +17,8 @@ export default function Error({
 
     return (
         <div className="relative min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8 py-20">
-            {/* Image de fond avec overlay sombre */}
             <Image
-                src="/img/bgEvent.jpg" // Vous pouvez utiliser une autre image si vous préférez
+                src="/img/bgEvent.jpg"
                 alt="Fond d'erreur"
                 fill
                 className="object-cover"
@@ -27,14 +26,11 @@ export default function Error({
             />
             <div className="absolute inset-0 bg-bleuNuit/90 backdrop-blur-sm" />
 
-            {/* Carte Glassmorphism */}
             <div className="relative z-10 w-full max-w-md bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-8 sm:p-12 text-center shadow-2xl">
 
-                {/* Halo de lumière rouge derrière l'icône */}
                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 bg-red-500/20 rounded-full blur-3xl pointer-events-none"></div>
 
                 <div className="relative">
-                    {/* Icône d'alerte */}
                     <div className="mx-auto w-20 h-20 bg-red-500/20 border border-red-500/30 text-red-400 rounded-full flex items-center justify-center mb-6">
                         <FaExclamationTriangle className="text-4xl" />
                     </div>
@@ -44,7 +40,7 @@ export default function Error({
                     </h2>
 
                     <p className="text-gray-300 mb-8 text-base">
-                        Désolé, quelque chose s'est mal passé de notre côté. Notre équipe a été notifiée. Veuillez réessayer.
+                        Désolé, quelque chose s&apos;est mal passé de notre côté. Notre équipe a été notifiée. Veuillez réessayer.
                     </p>
 
                     <button

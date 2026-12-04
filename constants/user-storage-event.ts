@@ -1,0 +1,1 @@
+export const USER_STORAGE_EVENT = "user-storage-change";

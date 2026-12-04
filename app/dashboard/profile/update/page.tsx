@@ -1,18 +1,10 @@
 "use client";
 
+import { User } from "@/types/profile-dashboard-types";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-
-interface User {
-    user_id: string;
-    user_name: string;
-    user_email: string;
-    user_first_login_date: string;
-    user_address?: string;
-    user_city?: string;
-}
 
 const UpdateProfilePage = () => {
     const [user, setUser] = useState<User | null>(null);

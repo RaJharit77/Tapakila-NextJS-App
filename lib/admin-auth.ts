@@ -1,4 +1,3 @@
-// lib/admin-auth.ts
 import { prisma } from "@/lib/prisma";
 import { verify, type JwtPayload } from "jsonwebtoken";
 import { NextResponse } from "next/server";
