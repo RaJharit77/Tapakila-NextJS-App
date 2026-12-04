@@ -1,25 +1,16 @@
 import { prisma } from "@/lib/prisma";
 import { NextResponse } from "next/server";
 
-export async function GET(
-    request: Request,
-    { params }: { params: Promise<{ id: string }> }
-) {
+export async function GET(request: Request, { params }: { params: Promise<{ id: string }> }) {
     try {
         const { id } = await params;
-        
+
         const userWithTickets = await prisma.user.findUnique({
-            where: {
-                user_id: id
-            },
+            where: { user_id: id },
             include: {
                 tickets: {
-                    include: {
-                        event: true
-                    },
-                    orderBy: {
-                        ticket_creation_date: 'desc'
-                    }
+                    include: { event: true },
+                    orderBy: { ticket_creation_date: 'desc' }
                 }
             }
         });
@@ -41,17 +32,9 @@ export async function GET(
                     event_date: ticket.event.event_date
                 }
             }))
-        }), { 
-            status: 200, 
-            headers: { 'Content-Type': 'application/json' } 
-        });
+        }), { status: 200, headers: { 'Content-Type': 'application/json' } });
     } catch (error) {
         console.error("Error fetching user tickets:", error);
-        return new NextResponse(
-            JSON.stringify({ error: "Internal server error" }),
-            { status: 500 }
-        );
-    } finally {
-        await prisma.$disconnect();
+        return new NextResponse(JSON.stringify({ error: "Internal server error" }), { status: 500 });
     }
 }

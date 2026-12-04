@@ -13,10 +13,7 @@ export async function POST(req: Request) {
         const { name, email, password }: SignupRequest = await req.json();
 
         if (!name || !email || !password) {
-            return NextResponse.json(
-                { message: "Tous les champs sont requis." },
-                { status: 400 }
-            );
+            return NextResponse.json({ message: "Tous les champs sont requis." }, { status: 400 });
         }
 
         const existingUser = await prisma.user.findUnique({
@@ -25,10 +22,7 @@ export async function POST(req: Request) {
         });
 
         if (existingUser) {
-            return NextResponse.json(
-                { message: "Un utilisateur avec cet email existe déjà." },
-                { status: 409 }
-            );
+            return NextResponse.json({ message: "Un utilisateur avec cet email existe déjà." }, { status: 409 });
         }
 
         const hashedPassword = await bcrypt.hash(password, 12);
@@ -50,20 +44,9 @@ export async function POST(req: Request) {
             },
         });
 
-        return NextResponse.json(
-            {
-                user,
-                message: "Inscription réussie."
-            },
-            { status: 201 }
-        );
+        return NextResponse.json({ user, message: "Inscription réussie." }, { status: 201 });
     } catch (error) {
         console.error("Erreur d'inscription:", error);
-        return NextResponse.json(
-            { message: "Une erreur est survenue lors de l'inscription." },
-            { status: 500 }
-        );
-    } finally {
-        await prisma.$disconnect();
+        return NextResponse.json({ message: "Une erreur est survenue lors de l'inscription." }, { status: 500 });
     }
 }
