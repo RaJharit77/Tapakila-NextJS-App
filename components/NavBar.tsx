@@ -6,7 +6,6 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { FaBars, FaSearch, FaSignOutAlt, FaTimes, FaUser } from "react-icons/fa";
 
-// Liens synchronisés avec le dossier /app
 const navLinks = [
     { name: "Accueil", href: "/" },
     { name: "Événements", href: "/events" },
@@ -14,14 +13,34 @@ const navLinks = [
     { name: "Contact", href: "/contact" },
 ];
 
+interface User {
+    id: string;
+    name: string;
+    email: string;
+}
+
 export default function Navbar() {
     const [isScrolled, setIsScrolled] = useState(false);
     const [isSearchFocused, setIsSearchFocused] = useState(false);
     const [searchValue, setSearchValue] = useState("");
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isSearchOpen, setIsSearchOpen] = useState(false);
-    const [isLoggedIn, setIsLoggedIn] = useState(false);
-    const [userName, setUserName] = useState<string | null>(null);
+
+    const [isLoggedIn, setIsLoggedIn] = useState<boolean>(() => {
+        if (typeof window !== "undefined") {
+            return !!localStorage.getItem("user");
+        }
+        return false;
+    });
+
+    const [userName, setUserName] = useState<string | null>(() => {
+        if (typeof window !== "undefined") {
+            const user = JSON.parse(localStorage.getItem("user") || "null") as User | null;
+            return user ? user.name : null;
+        }
+        return null;
+    });
+
     const [searchType, setSearchType] = useState<"name" | "location" | "date" | "category">("name");
     const [categories, setCategories] = useState<string[]>([]);
     const router = useRouter();
@@ -33,12 +52,6 @@ export default function Navbar() {
     }, []);
 
     useEffect(() => {
-        const user = JSON.parse(localStorage.getItem("user") || "null");
-        if (user) {
-            setIsLoggedIn(true);
-            setUserName(user.name);
-        }
-
         async function fetchCategories() {
             try {
                 const response = await fetch('/api/events');
@@ -117,7 +130,7 @@ export default function Navbar() {
                     >
                         <select
                             value={searchType}
-                            onChange={(e) => setSearchType(e.target.value as any)}
+                            onChange={(e) => setSearchType(e.target.value as "name" | "location" | "date" | "category")}
                             className="bg-transparent text-sm font-medium text-gray-300 focus:outline-none cursor-pointer hover:text-white"
                         >
                             <option value="name" className="text-bleuNuit">Nom</option>
@@ -209,7 +222,7 @@ export default function Navbar() {
                 {isSearchOpen && (
                     <div className="lg:hidden mt-4 animate-in fade-in slide-in-from-top-4 duration-300">
                         <form onSubmit={handleSearchSubmit} className="flex flex-col gap-3 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 shadow-xl">
-                            <select value={searchType} onChange={(e) => setSearchType(e.target.value as any)} className="bg-transparent text-white font-medium text-sm outline-none border-b border-white/20 pb-2">
+                            <select value={searchType} onChange={(e) => setSearchType(e.target.value as "name" | "location" | "date" | "category")} className="bg-transparent text-white font-medium text-sm outline-none border-b border-white/20 pb-2">
                                 <option value="name" className="text-bleuNuit">Nom</option>
                                 <option value="location" className="text-bleuNuit">Lieu</option>
                                 <option value="date" className="text-bleuNuit">Date</option>

@@ -1,4 +1,3 @@
-// lib/events.ts
 import type { EventStatus } from "@/generated/prisma";
 
 export const EVENT_STATUSES: readonly EventStatus[] = ["CANCLED", "UPLOADED", "DRAFT"];

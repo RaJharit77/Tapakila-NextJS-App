@@ -1,0 +1,1 @@
+export const FALLBACK_IMAGE = '/img/404NotFound.jpg';

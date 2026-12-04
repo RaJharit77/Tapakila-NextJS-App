@@ -1,7 +1,8 @@
 'use client';
+
 import Image from 'next/image';
 import Link from 'next/link';
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import {
     FaCcMastercard,
     FaCcVisa,
@@ -14,14 +15,12 @@ import {
 import { MdEmail } from 'react-icons/md';
 
 const Footer: React.FC = () => {
-    const [isLoggedIn, setIsLoggedIn] = useState(false);
-
-    useEffect(() => {
+    const [isLoggedIn] = useState<boolean>(() => {
         if (typeof window !== 'undefined') {
-            const user = localStorage.getItem('user');
-            setIsLoggedIn(!!user);
+            return !!localStorage.getItem('user');
         }
-    }, []);
+        return false;
+    });
 
     const profileLink = isLoggedIn ? '/dashboard/profile' : '/login';
     const profileText = isLoggedIn ? 'Mon profil' : 'Se connecter';
@@ -29,11 +28,7 @@ const Footer: React.FC = () => {
     return (
         <footer className="bg-bleuNuit text-gray-300 pt-16 pb-8 border-t border-white/10">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-                {/* GRILLE PRINCIPALE */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
-
-                    {/* Colonne 1 : Logo & Description */}
                     <div className="space-y-4">
                         <Link href="/" className="flex items-center gap-2 group w-max">
                             <Image
@@ -49,11 +44,11 @@ const Footer: React.FC = () => {
                             </span>
                         </Link>
                         <p className="text-sm leading-relaxed text-gray-400 mt-4">
-                            Votre plateforme de référence pour la réservation de billets d'événements culturels, sportifs et artistiques.
+                            Votre plateforme de référence pour la réservation de billets d&apos;événements culturels, sportifs et artistiques.
                         </p>
                     </div>
 
-                    {/* Colonne 2 : Navigation */}
+
                     <div>
                         <h3 className="text-white font-bold text-lg mb-6 uppercase tracking-wider">Navigation</h3>
                         <ul className="space-y-3 text-sm">
@@ -92,7 +87,7 @@ const Footer: React.FC = () => {
                         </ul>
                     </div>
 
-                    {/* Colonne 3 : Contact */}
+
                     <div>
                         <h3 className="text-white font-bold text-lg mb-6 uppercase tracking-wider">Contact</h3>
                         <ul className="space-y-4 text-sm">
@@ -109,7 +104,7 @@ const Footer: React.FC = () => {
                         </ul>
                     </div>
 
-                    {/* Colonne 4 : Réseaux Sociaux */}
+
                     <div>
                         <h3 className="text-white font-bold text-lg mb-6 uppercase tracking-wider">Suivez-nous</h3>
                         <p className="text-sm text-gray-400 mb-4">Rejoignez notre communauté sur les réseaux.</p>
@@ -127,7 +122,7 @@ const Footer: React.FC = () => {
                     </div>
                 </div>
 
-                {/* BARRE DE PAIEMENT */}
+
                 <div className="border-t border-white/10 py-6 flex flex-col md:flex-row items-center justify-between gap-4">
                     <p className="text-sm text-gray-400">Paiements 100% sécurisés</p>
                     <div className="flex items-center space-x-4">
@@ -137,10 +132,9 @@ const Footer: React.FC = () => {
                     </div>
                 </div>
 
-                {/* COPYRIGHT */}
                 <div className="border-t border-white/10 pt-6 text-center text-xs text-gray-500">
                     <p>&copy; 2025 - {new Date().getFullYear()} Tapakila App. Tous droits réservés.</p>
-                    <p className="mt-1">Build with ❤️ by <span className="text-orMetallique">CodeV</span>.</p>
+                    <p className="mt-1">Conçu avec ❤️ par <span className="text-orMetallique">CodeV</span>.</p>
                 </div>
             </div>
         </footer>

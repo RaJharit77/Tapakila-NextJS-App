@@ -1,0 +1,11 @@
+{
+    "extends": "./tsconfig.json",
+    "compilerOptions": {
+        "noEmit": false,
+        "module": "esnext",
+        "moduleResolution": "bundler"
+    },
+    "include": [
+        "scripts/event_seed.ts"
+    ]
+}

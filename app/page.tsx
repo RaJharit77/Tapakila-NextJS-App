@@ -124,7 +124,6 @@ export default function Home() {
           ) : (
             <Slide in={showContent} direction="up" timeout={1000}>
               <div>
-                {/* Modification ici : "Tap" en bleuElec */}
                 <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold mb-6 leading-tight">
                   Bienvenue sur <span className="text-bleuElec">Tap</span><span className="text-orMetallique">akila</span>
                 </h1>
@@ -143,13 +142,13 @@ export default function Home() {
         </div>
       </section>
 
-      {/* SWIPER SECTION */}
+
       <section className="relative py-24">
         <Image src="/img/event.jpg" alt="Événements à l'affiche" fill className="object-cover" />
         <div className="absolute inset-0 bg-black/70" />
         <div className="relative z-10 max-w-5xl mx-auto px-4">
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-12 text-center">
-            Événements à l'affiche
+            Événements à l&apos;affiche
           </h2>
           {upcomingEvents.length > 0 ? (
             <div className="px-4 sm:px-12 pb-12">
@@ -181,14 +180,14 @@ export default function Home() {
         </div>
       </section>
 
-      {/* SECTIONS DYNAMIQUES */}
+
       {renderEventSection("Événements à Venir", () => true, "/img/eventSoon.jpg", "Aucun événement à venir.")}
       {renderEventSection("Spectacles & Concerts", (e) => ["Spectacle", "Concert"].includes(e.category), "/img/concert.jpg", "Aucun spectacle disponible.")}
       {renderEventSection("Festival & Culture", (e) => ["Culture", "Théâtre", "Festival"].includes(e.category), "/img/festival.jpg", "Aucun festival disponible.")}
       {renderEventSection("Sports & Loisirs", (e) => ["Sport", "Loisir"].includes(e.category), "/img/football.jpg", "Aucun événement sportif.")}
       {renderEventSection("Autres", (e) => ["Autres", "Conférence"].includes(e.category), "/img/bgOther.jpg", "Aucun autre événement.")}
 
-      {/* STATS SECTION */}
+
       <section className="relative py-24 px-4 sm:px-6">
         <Image src="/img/TicketsStats.jpg" alt="Stats" fill className="object-cover" priority />
         <div className="absolute inset-0 bg-bleuNuit/90" />
@@ -224,7 +223,7 @@ export default function Home() {
                   </div>
                 </div>
 
-                {/* Barres de progression */}
+
                 <div className="flex-1 w-full">
                   <h3 className="text-2xl font-semibold mb-6 text-center lg:text-left">Répartition par catégorie</h3>
                   <div className="space-y-6">
@@ -256,7 +255,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* PAST EVENTS */}
+
       <section className="relative py-20 px-4 sm:px-6 lg:px-8">
         <Image src="/img/pastEvent.jpg" alt="Événements passés" fill className="object-cover" />
         <div className="absolute inset-0 bg-black/70" />

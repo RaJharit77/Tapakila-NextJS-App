@@ -1,31 +1,6 @@
+import { EventDetailState } from '@/types/stores/event-detail-store';
 import { create } from 'zustand';
 import { devtools, persist } from 'zustand/middleware';
-
-interface EventDetail {
-  id: string;
-  name: string;
-  date: string;
-  location: string;
-  description: string;
-  imageUrl: string;
-  category: string;
-  tickets?: {
-    id: string;
-    type: string;
-    price: number;
-    status: string;
-  }[];
-}
-
-interface EventDetailState {
-  event: EventDetail | null;
-  isLoading: boolean;
-  error: string | null;
-  setEvent: (event: EventDetail) => void;
-  setLoading: (loading: boolean) => void;
-  setError: (error: string | null) => void;
-  clearEvent: () => void;
-}
 
 export const useEventDetailStore = create<EventDetailState>()(
   devtools(
